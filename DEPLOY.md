@@ -58,7 +58,7 @@ Cloudflare dashboard → **dashstack.tech** → **DNS** → **Records** → **Ad
 | Type | `CNAME` |
 | Name | `automation` |
 | Target | `YOUR-USERNAME.github.io` |
-| Proxy status | **DNS only** (grey cloud) |
+| Proxy status | **Proxied** (orange cloud) |
 | TTL | Auto |
 
 Save.
@@ -67,7 +67,7 @@ Save.
 
 Repository → **Settings** → **Pages** → **Custom domain**: `automation.dashstack.tech` → **Save**.
 
-Wait until the DNS check shows a green tick (a few minutes), then tick **Enforce HTTPS**. The certificate can take up to an hour the first time.
+Leave **Enforce HTTPS** unticked: HTTPS comes from Cloudflare (see below).
 
 ## 6. Check
 
