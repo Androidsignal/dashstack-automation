@@ -73,9 +73,13 @@ Wait until the DNS check shows a green tick (a few minutes), then tick **Enforce
 
 Open https://automation.dashstack.tech, then `/hi/` and `/gu/`.
 
-## Optional: turn the Cloudflare proxy on
+## HTTPS (how it is set up now)
 
-Only after HTTPS works on GitHub: in Cloudflare, switch the `automation` record to **Proxied** (orange cloud), and make sure **SSL/TLS** mode is **Full** (not Flexible), or the site will loop on redirects.
+The `automation` record is **Proxied** (orange cloud), so Cloudflare serves HTTPS with its own certificate, the same as `www`. Keep it that way.
+
+- Do **not** tick "Enforce HTTPS" in GitHub Pages settings while the record is proxied, or the site can loop on redirects.
+- Cloudflare **SSL/TLS → Edge Certificates → Always Use HTTPS** should be on, so `http://` visitors are sent to `https://`.
+- If you ever see "too many redirects", set **SSL/TLS → Overview** to **Full**.
 
 ## Updating the site later
 
