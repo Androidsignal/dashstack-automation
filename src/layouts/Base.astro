@@ -1,0 +1,80 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { LANGS, localPath, stripLang, t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; title?: string; description?: string; waText?: string }
+const { lang, title, description, waText } = Astro.props;
+const u = t(lang);
+const rest = stripLang(Astro.url.pathname);
+const site = Astro.site ?? new URL('https://automation.dashstack.tech');
+const fullTitle = title ? `${title} · DashStack Infotech` : 'DashStack Infotech · WhatsApp and AI automations';
+const desc = description ?? u.siteDesc;
+---
+<!DOCTYPE html>
+<html lang={lang} id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc}>
+  <meta name="theme-color" content="#F4F1EA">
+  <link rel="icon" type="image/png" href="/brand/logo.png">
+  {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(localPath(l, rest), site).href} />)}
+  <link rel="alternate" hreflang="x-default" href={new URL(rest, site).href}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={desc}>
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Bhai+2:wght@500;700;800&family=Hind:wght@400;600&family=Hind+Vadodara:wght@400;600&family=Kalam:wght@700&display=swap">
+  <script is:inline>/* ?still shows every page without motion (for screenshots) */ if (!/[?&]still\b/.test(location.search)) document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <Header lang={lang} />
+  <main id="main"><slot /></main>
+  <Footer lang={lang} waText={waText} />
+  <script is:inline>
+  {
+    const root = document.documentElement;
+    // Scroll reveal
+    const els = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      els.forEach((el) => io.observe(el));
+    } else els.forEach((el) => el.classList.add('in'));
+
+    // Mobile menu
+    const btn = document.querySelector('.menu-btn');
+    const sheet = document.getElementById('sheet');
+    const setMenu = (open) => {
+      if (!btn || !sheet) return;
+      sheet.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('.sr').textContent = open ? btn.dataset.close : btn.dataset.open;
+    };
+    btn?.addEventListener('click', () => setMenu(sheet.hidden));
+    sheet?.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+    // Marquee pause control (WCAG 2.2.2)
+    document.querySelectorAll('.band-toggle').forEach((b) => b.addEventListener('click', () => {
+      const band = b.closest('.band');
+      const paused = band.classList.toggle('paused');
+      b.setAttribute('aria-pressed', String(paused));
+      b.setAttribute('aria-label', paused ? b.dataset.play : b.dataset.pause);
+      b.querySelector('.i-pause').style.display = paused ? 'none' : '';
+      b.querySelector('.i-play').style.display = paused ? '' : 'none';
+    }));
+
+    // Remember the chosen language for next time
+    document.querySelectorAll('[data-lang]').forEach((a) => a.addEventListener('click', () => {
+      try { localStorage.setItem('ds-lang', a.dataset.lang); } catch {}
+    }));
+  }
+  </script>
+</body>
+</html>

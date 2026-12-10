@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { CONTACT, LANGS, LANG_NAME, localPath, stripLang, t, waLink, type Lang } from '../i18n/ui';
+import { sortedAutomations } from '../data/automations';
+interface Props { lang: Lang; waText?: string }
+const { lang, waText } = Astro.props;
+const u = t(lang);
+const rest = stripLang(Astro.url.pathname);
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="foot-logo" href={localPath(lang, '/')}><img src="/brand/wordmark.png" alt="DashStack Infotech" width="188" height="26" loading="lazy"></a>
+      <p style="margin:16px 0 0;max-width:36ch;color:#ABA6B4">{u.footer.made}</p>
+    </div>
+    <div>
+      <h2>{u.nav.automations}</h2>
+      <ul>
+        {sortedAutomations().map((a) => <li><a href={localPath(lang, `/automations/${a.slug}/`)}>{a.text[lang].title}</a></li>)}
+        <li><a href={localPath(lang, '/automations/')}>{u.cta.all}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>{u.nav.contact}</h2>
+      <ul>
+        <li><a href={waLink(u.wa.general)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp</a></li>
+        <li><a href={`tel:${CONTACT.phone}`}><Icon name="phone" />{CONTACT.phoneDisplay}</a></li>
+        <li><a href={CONTACT.instagram} target="_blank" rel="noopener"><Icon name="instagram" />{CONTACT.instagramHandle}</a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>© {year} DashStack Infotech. {u.footer.rights}</span>
+      <span>{u.footer.language}: {LANGS.map((l, i) => <>{i > 0 && ' · '}<a href={localPath(l, rest)} hreflang={l} lang={l} data-lang={l}>{LANG_NAME[l]}</a></>)}</span>
+      <a href="#top">{u.footer.top} <Icon name="up" /></a>
+    </div>
+  </div>
+</footer>
+<nav class="dock" aria-label={u.nav.contact}>
+  <a class="wa" href={waLink(waText ?? u.wa.general)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp</a>
+  <a href={`tel:${CONTACT.phone}`}><Icon name="phone" />{u.cta.call}</a>
+  <a href={CONTACT.instagram} target="_blank" rel="noopener"><Icon name="instagram" />Instagram</a>
+</nav>

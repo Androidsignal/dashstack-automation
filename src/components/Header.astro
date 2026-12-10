@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import { LANGS, LANG_LABEL, LANG_NAME, localPath, stripLang, t, waLink, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = t(lang);
+const rest = stripLang(Astro.url.pathname);
+const here = (p: string) => (rest === p || (p !== '/' && rest.startsWith(p)) ? 'page' : undefined);
+const links = [
+  { href: localPath(lang, '/automations/'), label: u.nav.automations, cur: here('/automations/') },
+  { href: localPath(lang, '/#how'), label: u.nav.how },
+  { href: localPath(lang, '/contact/'), label: u.nav.contact, cur: here('/contact/') },
+];
+---
+<a class="skip" href="#main">{u.skip}</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href={localPath(lang, '/')}><img src="/brand/wordmark.png" alt="DashStack Infotech" width="216" height="30"></a>
+    <nav class="links" aria-label="Main">
+      {links.map((l) => <a href={l.href} aria-current={l.cur}>{l.label}</a>)}
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      {LANGS.map((l) => (
+        <a href={localPath(l, rest)} hreflang={l} lang={l} class={l === 'gu' ? 'gu' : undefined} aria-current={l === lang ? 'true' : undefined} title={LANG_NAME[l]} data-lang={l}>{LANG_LABEL[l]}</a>
+      ))}
+    </div>
+    <a class="btn wa sm" href={waLink(u.wa.general)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" data-open={u.nav.menu} data-close={u.nav.close}>
+      <Icon name="menu" class="i-open" /><span class="sr">{u.nav.menu}</span>
+    </button>
+  </div>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <nav aria-label="Mobile">
+    {links.map((l) => <a href={l.href} aria-current={l.cur}>{l.label}</a>)}
+  </nav>
+  <a class="btn wa" href={waLink(u.wa.general)} target="_blank" rel="noopener"><Icon name="whatsapp" />{u.cta.whatsapp}</a>
+</div>

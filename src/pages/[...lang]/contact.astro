@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { CONTACT, langPaths, t, waLink, type Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const c = u.contact;
+---
+<Base lang={lang} title={c.title}>
+  <section class="wrap page-head">
+    <p class="label rise">{u.nav.contact}</p>
+    <h1 class="rise" style="--d:1">{c.title}</h1>
+    <p class="lead rise" style="--d:2">{c.lead}</p>
+  </section>
+  <section class="wrap">
+    <div class="contact-grid">
+      <a class="c-card bg-mint" href={waLink(u.wa.general)} target="_blank" rel="noopener" data-reveal><Icon name="whatsapp" /><b>WhatsApp</b><span>{CONTACT.phoneDisplay}</span></a>
+      <a class="c-card bg-yellow" href={`tel:${CONTACT.phone}`} data-reveal style="--i:1"><Icon name="phone" /><b>{u.cta.call}</b><span>{CONTACT.phoneDisplay}</span></a>
+      <a class="c-card bg-pink" href={CONTACT.instagram} target="_blank" rel="noopener" data-reveal style="--i:2"><Icon name="instagram" /><b>Instagram</b><span>{CONTACT.instagramHandle}</span></a>
+    </div>
+  </section>
+  <section class="wrap sec">
+    <h2 data-reveal>{c.formTitle}</h2>
+    <form class="form" id="wa-form" novalidate data-reveal data-greet={u.wa.general}>
+      <div class="field"><label for="f-name">{c.name}</label><input id="f-name" name="name" autocomplete="name"></div>
+      <div class="field"><label for="f-biz">{c.business}</label><input id="f-biz" name="business"></div>
+      <div class="field"><label for="f-msg">{c.message} *</label><textarea id="f-msg" name="message" required aria-describedby="f-err"></textarea></div>
+      <p class="err" id="f-err" role="alert" data-msg={c.required}></p>
+      <div><button class="btn wa" type="submit"><Icon name="whatsapp" />{c.send}</button></div>
+      <p class="small">{c.formNote}</p>
+    </form>
+  </section>
+  <script is:inline define:vars={{ wa: CONTACT.whatsapp }}>
+  {
+    const f = document.getElementById('wa-form');
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      const msg = String(d.get('message') || '').trim();
+      const err = document.getElementById('f-err');
+      if (!msg) { err.textContent = err.dataset.msg; f.message.focus(); return; }
+      err.textContent = '';
+      const lines = [f.dataset.greet, d.get('name') && `👤 ${d.get('name')}`, d.get('business') && `🏪 ${d.get('business')}`, '', msg].filter((x) => x !== null && x !== undefined && x !== false);
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    });
+  }
+  </script>
+</Base>

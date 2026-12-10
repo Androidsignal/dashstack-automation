@@ -1,0 +1,124 @@
+/* DashStack Infotech design tokens. Source of truth: DESIGN.md.
+   Fonts: https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Bhai+2:wght@500;700;800&family=Hind:wght@400;600&family=Hind+Vadodara:wght@400;600&family=Kalam:wght@700&display=swap */
+
+:root {
+  color-scheme: light;
+
+  /* Neutrals */
+  --paper: #F4F1EA;
+  --card: #FBFAF6;
+  --ink: #17161A;
+  --mute: #5C5866;
+  --line: #17161A;
+  --hairline: #D9D4C8;
+  --shadow: #17161A;
+
+  /* Brand */
+  --primary: #3D53E0;
+  --primary-hover: #2F43C4;
+  --on-primary: #FFFFFF;
+  --accent: #F0407F;
+
+  /* Stickers (logo pills); text on them is always --sticker-ink */
+  --sticker-orange: #FF9755;
+  --sticker-pink: #FB6AA0;
+  --sticker-blue: #7FB0FF;
+  --sticker-yellow: #FFD04B;
+  --sticker-mint: #BDE8CB;
+  --sticker-ink: #17161A;
+
+  /* Special and status */
+  --whatsapp: #25D366;
+  --success: #1F8A4C;
+  --warning: #A8670E;
+  --error: #C8372D;
+
+  /* Type */
+  --font-display: 'Baloo 2', 'Baloo Bhai 2', system-ui, sans-serif;
+  --font-body: 'Hind', 'Hind Vadodara', system-ui, sans-serif;
+  --font-hand: 'Kalam', 'Baloo 2', cursive;
+
+  --fs-hero: clamp(44px, 8vw, 88px);
+  --fs-h1: clamp(36px, 5.5vw, 60px);
+  --fs-h2: clamp(28px, 4vw, 44px);
+  --fs-h3: 22px;
+  --fs-lg: 19px;
+  --fs-body: 17px;
+  --fs-sm: 15px;
+  --fs-xs: 13px;
+
+  --lh-hero: 1.02;
+  --lh-head: 1.08;
+  --lh-body: 1.65;
+
+  /* Spacing (4-based) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --gutter: max(16px, 5vw);
+  --section-y: clamp(56px, 8vw, 112px);
+  --content: 1180px;
+  --measure: 68ch;
+
+  /* Shape and depth */
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+  --border: 2px solid var(--line);
+  --sh-rest: 4px 4px 0 var(--shadow);
+  --sh-lift: 7px 7px 0 var(--shadow);
+  --sh-press: 0 0 0 var(--shadow);
+
+  /* Motion */
+  --glide: cubic-bezier(.22, 1, .36, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* Script-specific stacks and line heights */
+:root:lang(hi) {
+  --lh-hero: 1.15;
+  --lh-head: 1.22;
+  --lh-body: 1.8;
+}
+:root:lang(gu) {
+  --font-display: 'Baloo Bhai 2', system-ui, sans-serif;
+  --font-body: 'Hind Vadodara', system-ui, sans-serif;
+  --font-hand: 'Baloo Bhai 2', cursive;
+  --lh-hero: 1.15;
+  --lh-head: 1.22;
+  --lh-body: 1.8;
+}
+
+/* Dark: same idea at night */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #141317;
+    --card: #1F1E24;
+    --ink: #F4F1EA;
+    --mute: #ABA6B4;
+    --line: #F4F1EA;
+    --hairline: #34323B;
+    --shadow: #000000;
+    --primary: #8C9BFF;
+    --primary-hover: #A6B2FF;
+    --on-primary: #17161A;
+    --accent: #FF6FA3;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141317;
+  --card: #1F1E24;
+  --ink: #F4F1EA;
+  --mute: #ABA6B4;
+  --line: #F4F1EA;
+  --hairline: #34323B;
+  --shadow: #000000;
+  --primary: #8C9BFF;
+  --primary-hover: #A6B2FF;
+  --on-primary: #17161A;
+  --accent: #FF6FA3;
+}
+
+/* Reduced motion is tiered per component in global.css, not switched off globally. */

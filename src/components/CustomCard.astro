@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { t, waLink, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; i?: number }
+const { lang, i = 0 } = Astro.props;
+const u = t(lang);
+---
+<article class="card custom" data-reveal style={`--i:${i}`}>
+  <div class="ico bg-pink"><Icon name="sparkles" /></div>
+  <h3>{u.autos.customTitle}</h3>
+  <p>{u.autos.customText}</p>
+  <a class="btn wa sm" href={waLink(u.wa.general)} target="_blank" rel="noopener"><Icon name="whatsapp" />{u.autos.customCta}</a>
+</article>

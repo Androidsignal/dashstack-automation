@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { CATEGORY, type Automation } from '../data/automations';
+import { localPath, t, type Lang } from '../i18n/ui';
+interface Props { a: Automation; lang: Lang; i?: number }
+const { a, lang, i = 0 } = Astro.props;
+const x = a.text[lang];
+const cat = CATEGORY[a.category];
+---
+<article class="card" data-reveal data-cat={a.category} style={`--i:${i}`}>
+  <div class="card-top">
+    <div class={`ico bg-${a.color}`} style={`view-transition-name:ico-${a.slug}`}><Icon name={a.icon} /></div>
+    <span class={`tag bg-${cat.color}`}>{cat[lang]}</span>
+  </div>
+  <h3><a href={localPath(lang, `/automations/${a.slug}/`)} style={`view-transition-name:title-${a.slug}`}>{x.title}</a></h3>
+  <p>{x.outcome}</p>
+  <ul class="chips">{x.industries.slice(0, 3).map((s) => <li>{s}</li>)}</ul>
+  <span class="quiet" aria-hidden="true">{t(lang).autos.more}<Icon name="arrow" /></span>
+</article>

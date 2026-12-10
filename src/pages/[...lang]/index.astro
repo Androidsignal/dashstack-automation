@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import AutomationCard from '../../components/AutomationCard.astro';
+import CustomCard from '../../components/CustomCard.astro';
+import ReelPlayer from '../../components/ReelPlayer.astro';
+import { CONTACT, langPaths, localPath, t, waLink, type Lang } from '../../i18n/ui';
+import { sortedAutomations } from '../../data/automations';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const autos = sortedAutomations();
+const bandItems = [...autos.map((a) => a.text[lang].title), ...u.who.list.slice(0, 4)];
+const nums = ['bg-yellow', 'bg-pink', 'bg-blue'];
+---
+<Base lang={lang}>
+  <section class="wrap hero">
+    <div>
+      <span class="kicker rise" style="--d:0"><i></i>{u.hero.kicker}</span>
+      <h1 class="rise" style="--d:1">{u.hero.pre} <span class="mark">{u.hero.mark}</span>{u.hero.post}</h1>
+      <p class="lead rise" style="--d:2">{u.hero.lead}</p>
+      <div class="ctas rise" style="--d:3">
+        <a class="btn wa" href={waLink(u.wa.general)} target="_blank" rel="noopener"><Icon name="whatsapp" />{u.cta.whatsapp}</a>
+        <a class="btn" href={localPath(lang, '/automations/')}>{u.cta.see}<Icon name="arrow" /></a>
+      </div>
+      <p class="note rise" style="--d:4">↳ {u.hero.note}</p>
+    </div>
+    <div class="stage-col"><div class="stage" aria-label={u.sample}>
+      <span class="stk s1" style="--d:0">{u.hero.s1}</span>
+      <span class="pill p1" style="--d:0" aria-hidden="true"></span>
+      <span class="pill p2" style="--d:1" aria-hidden="true"></span>
+      <div class="phone rise" style="--d:2">
+        <div class="ph-top"><div class="av" aria-hidden="true">{u.hero.chatName.slice(0, 1)}</div><div><b>{u.hero.chatName}</b><small>{u.hero.chatStatus}</small></div></div>
+        <div class="chat">
+          {u.hero.chat.map((m: any, i: number) => (
+            <div class={`b ${m.me ? 'out' : 'in'} ${m.gu ? 'gu-text' : ''}`} style={`--d:${i}`}>{m.t}<small>{m.time}{m.me ? ' ✓✓' : ''}</small></div>
+          ))}
+        </div>
+      </div>
+      <span class="stk s2" style="--d:1">{u.hero.s2}</span>
+      <span class="stk s3" style="--d:2">{u.hero.s3}</span>
+    </div>
+      <p class="example">{u.sample}</p>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="band-track">
+      {[0, 1].map((k) => bandItems.map((s) => <span aria-hidden={k === 1 ? 'true' : undefined}>{s}<i></i></span>))}
+    </div>
+    <button class="band-toggle" type="button" aria-pressed="false" aria-label={u.pause} data-pause={u.pause} data-play={u.play}>
+      <Icon name="pause" class="i-pause" /><span class="i-play" style="display:none"><Icon name="play" /></span>
+    </button>
+  </div>
+
+  <section class="wrap sec" id="automations">
+    <p class="label" data-reveal>{u.autos.label}</p>
+    <h2 data-reveal>{u.autos.title}</h2>
+    <div class="grid">
+      {autos.map((a, i) => <AutomationCard a={a} lang={lang} i={i} />)}
+      <CustomCard lang={lang} i={autos.length} />
+    </div>
+  </section>
+
+  <section class="wrap sec" id="how" style="padding-top:0">
+    <p class="label" data-reveal>{u.how.label}</p>
+    <h2 data-reveal>{u.how.title}</h2>
+    <div class="how-wrap" data-reveal>
+      <svg class="how-line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 C 250 0, 500 20, 1000 8" /></svg>
+      <ol class="how">
+      {u.how.steps.map((s, i) => (
+        <li><div class={`num ${nums[i]}`}>{i + 1}</div><h3>{s.t}</h3><p>{s.d}</p></li>
+      ))}
+    </ol>
+    </div>
+  </section>
+
+  <section class="wrap sec" style="padding-top:0">
+    <p class="label" data-reveal>{u.who.label}</p>
+    <h2 data-reveal>{u.who.title}</h2>
+    <ul class="who" data-reveal>
+      {u.who.list.map((s, i) => <li style={`--r:${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg`}>{s}</li>)}
+    </ul>
+  </section>
+
+  <section class="wrap sec" style="padding-top:0">
+    <p class="label" data-reveal>{u.reels.label}</p>
+    <h2 data-reveal>{u.reels.title}</h2>
+    <div class="reels">
+      {autos.filter((a) => a.video).map((a, i) => (
+        <ReelPlayer lang={lang} src={a.video!} poster={a.poster} title={a.text[lang].title} href={a.reel} i={i} />
+      ))}
+    </div>
+    <p style="margin-top:24px"><a class="quiet" href={CONTACT.instagram} target="_blank" rel="noopener">{u.reels.follow} {CONTACT.instagramHandle}<Icon name="arrow" /></a></p>
+  </section>
+
+  <section class="wrap" style="padding-bottom:0">
+    <div class="cta-band" data-reveal>
+      <div><h2>{u.band.title}</h2><p>{u.band.text}</p></div>
+      <div class="ctas">
+        <a class="btn wa" href={waLink(u.wa.general)} target="_blank" rel="noopener"><Icon name="whatsapp" />{u.cta.whatsapp}</a>
+        <a class="btn" href={`tel:${CONTACT.phone}`}><Icon name="phone" />{CONTACT.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</Base>

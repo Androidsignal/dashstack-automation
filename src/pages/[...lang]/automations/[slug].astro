@@ -1,0 +1,115 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import AutomationCard from '../../../components/AutomationCard.astro';
+import ReelPlayer from '../../../components/ReelPlayer.astro';
+import { CONTACT, LANGS, localPath, t, waLink, type Lang } from '../../../i18n/ui';
+import { AUTOMATIONS, CATEGORY, sortedAutomations, type Automation } from '../../../data/automations';
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => AUTOMATIONS.map((a) => ({
+    params: { lang: lang === 'en' ? undefined : lang, slug: a.slug },
+    props: { lang, a },
+  })));
+}
+const { lang, a } = Astro.props as { lang: Lang; a: Automation };
+const u = t(lang);
+const x = a.text[lang];
+const cat = CATEGORY[a.category];
+const ask = waLink(u.wa.about(x.title));
+const related = sortedAutomations().filter((r) => r.slug !== a.slug).slice(0, 3);
+const nums = ['bg-yellow', 'bg-pink', 'bg-blue', 'bg-orange'];
+---
+<Base lang={lang} title={x.title} description={x.outcome} waText={u.wa.about(x.title)}>
+  <section class="wrap page-head">
+    <a class="crumb rise" href={localPath(lang, '/automations/')}><Icon name="arrow" />{u.detail.back}</a>
+    <div class="detail-head" style="margin-top:24px">
+      <div>
+        <div class={`ico bg-${a.color}`} style={`view-transition-name:ico-${a.slug}`}><Icon name={a.icon} /></div>
+        <h1 style={`view-transition-name:title-${a.slug}`}>{x.title}</h1>
+        <p class="lead rise" style="--d:1">{x.intro}</p>
+        <div class="tags rise" style="--d:2">
+          <span class={`tag bg-${cat.color}`}>{cat[lang]}</span>
+          <ul class="chips">{x.industries.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <div class="ctas rise" style="--d:3">
+          <a class="btn wa" href={ask} target="_blank" rel="noopener"><Icon name="whatsapp" />{u.detail.ask}</a>
+          <a class="btn" href={`tel:${CONTACT.phone}`}><Icon name="phone" />{u.cta.call}</a>
+        </div>
+      </div>
+      <div class="stage-col"><div class="stage">
+        <div class="phone rise" style="--d:2">
+          <div class="ph-top"><div class={`av bg-${a.color}`} aria-hidden="true"><Icon name={a.icon} /></div><div><b>{x.title}</b><small>{u.hero.chatStatus}</small></div></div>
+          <div class="chat" style="min-height:0">
+            {x.chat.map((m, i) => <div class={`b ${m.me ? 'out' : 'in'}`} style={`--d:${i}`}>{m.t}</div>)}
+          </div>
+        </div>
+      </div>
+        <p class="example">{u.sample}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="problem" data-reveal>
+      <p class="label">{u.detail.problem}</p>
+      <p>{x.problem}</p>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class={a.video ? 'two' : undefined}>
+      <div>
+        <p class="label" data-reveal>{u.detail.how}</p>
+        <h2 data-reveal>{x.title}</h2>
+        <ol class="steps" data-reveal>
+          <span class="steps-line" aria-hidden="true"></span>
+          {x.steps.map((s, i) => <li><div class={`num ${nums[i % 4]}`}>{i + 1}</div><span>{s}</span></li>)}
+        </ol>
+      </div>
+      {a.video && (
+        <div style="justify-self:center;width:100%;display:flex;justify-content:center">
+          <ReelPlayer lang={lang} src={a.video} poster={a.poster} title={x.title} href={a.reel} />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:var(--section-y)">
+    <p class="label" data-reveal>{u.detail.features}</p>
+    <h2 data-reveal>{x.outcome}</h2>
+    <ul class="feat">
+      {x.features.map((f, i) => <li data-reveal style={`--i:${i % 3}`}><h3><Icon name="checkCircle" />{f.t}</h3><p>{f.d}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap" style="padding-bottom:var(--section-y)">
+    <div class="two">
+      <div class="box" data-reveal>
+        <h2>{u.detail.for}</h2>
+        <ul class="ticks">{x.industries.map((s) => <li><Icon name="check" />{s}</li>)}</ul>
+      </div>
+      <div class="box" data-reveal style="--i:1">
+        <h2>{u.detail.needs}</h2>
+        <ul class="ticks">{x.needs.map((s) => <li><Icon name="check" />{s}</li>)}</ul>
+      </div>
+    </div>
+    {x.note && <p class="callout" data-reveal style="margin-top:24px"><b>{u.detail.note}</b>{x.note}</p>}
+  </section>
+
+  <section class="wrap" style="padding-bottom:var(--section-y)">
+    <p class="label" data-reveal>{u.detail.faq}</p>
+    <div class="faq" data-reveal>
+      {x.faq.map((f) => <details><summary>{f.q}<Icon name="plus" /></summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="wrap">
+      <p class="label" data-reveal>{u.detail.related}</p>
+      <h2 data-reveal>{u.autos.title}</h2>
+      <div class="grid">{related.map((r, i) => <AutomationCard a={r} lang={lang} i={i} />)}</div>
+    </section>
+  )}
+
+  <div class="ask-bar wrap"><a class="btn wa" href={ask} target="_blank" rel="noopener"><Icon name="whatsapp" />{u.detail.ask}</a></div>
+</Base>

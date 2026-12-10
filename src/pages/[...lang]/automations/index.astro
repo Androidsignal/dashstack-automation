@@ -1,0 +1,45 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AutomationCard from '../../../components/AutomationCard.astro';
+import CustomCard from '../../../components/CustomCard.astro';
+import { langPaths, t, type Lang } from '../../../i18n/ui';
+import { CATEGORY, sortedAutomations, type Category } from '../../../data/automations';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const u = t(lang);
+const autos = sortedAutomations();
+const cats = [...new Set(autos.map((a) => a.category))] as Category[];
+---
+<Base lang={lang} title={u.list.title}>
+  <section class="wrap page-head">
+    <p class="label rise">{u.autos.label}</p>
+    <h1 class="rise" style="--d:1">{u.list.title}</h1>
+    <p class="lead rise" style="--d:2">{u.list.lead}</p>
+  </section>
+  <section class="wrap" style="padding-bottom:var(--section-y)">
+    {cats.length > 1 && (
+      <div class="filters rise" style="--d:3" role="group" aria-label={u.list.title}>
+        <button type="button" aria-pressed="true" data-filter="all">{u.list.all}</button>
+        {cats.map((c) => <button type="button" aria-pressed="false" data-filter={c}>{CATEGORY[c][lang]}</button>)}
+      </div>
+    )}
+    <div class="grid" id="list">
+      {autos.map((a, i) => <AutomationCard a={a} lang={lang} i={i} />)}
+      <CustomCard lang={lang} i={autos.length} />
+    </div>
+  </section>
+  <script is:inline>
+  {
+    const btns = document.querySelectorAll('[data-filter]');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      const run = () => {
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        document.querySelectorAll('#list .card[data-cat]').forEach((c) => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
+      };
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !calm) document.startViewTransition(run); else run();
+    }));
+  }
+  </script>
+</Base>

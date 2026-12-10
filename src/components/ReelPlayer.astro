@@ -1,0 +1,97 @@
+---
+/**
+ * Plays a reel on the page. Starts muted when scrolled into view (like
+ * Instagram) and pauses when scrolled away; tap for sound. With reduced
+ * motion or data saver on, it waits for a tap instead. Only one plays at a time.
+ */
+import Icon from './Icon.astro';
+import { CONTACT, t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; src: string; poster?: string; title: string; href?: string; i?: number }
+const { lang, src, poster, title, href = CONTACT.instagram, i = 0 } = Astro.props;
+const v = t(lang).video;
+---
+<figure class="player" data-reel data-reveal style={`--i:${i}`} data-state="paused" data-muted="true"
+  data-l-play={v.play} data-l-pause={v.pause} data-l-mute={v.mute} data-l-unmute={v.unmute}>
+  <div class="player-frame">
+    <video src={src} poster={poster} preload="none" muted loop playsinline aria-label={title}></video>
+    <button class="p-big" type="button" aria-label={v.play}><Icon name="play" /></button>
+    <button class="p-sound" type="button"><Icon name="mute" />{v.tapSound}</button>
+    <div class="p-bar">
+      <button class="p-btn p-toggle" type="button" aria-label={v.play}><Icon name="play" class="i-play" /><Icon name="pause" class="i-pause" /></button>
+      <div class="p-track" aria-hidden="true"><span></span></div>
+      <button class="p-btn p-mute" type="button" aria-label={v.unmute}><Icon name="mute" class="i-muted" /><Icon name="volume" class="i-sound" /></button>
+    </div>
+  </div>
+  <figcaption>
+    <span>{title}</span>
+    <a href={href} target="_blank" rel="noopener"><Icon name="instagram" />{v.insta}</a>
+  </figcaption>
+</figure>
+
+<script>
+  const players = [...document.querySelectorAll<HTMLElement>('[data-reel]')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const saveData = (navigator as any).connection?.saveData === true;
+  const autoOK = () => !calm.matches && !saveData;
+
+  const vid = (p: HTMLElement) => p.querySelector('video') as HTMLVideoElement;
+  const pauseOthers = (keep: HTMLElement) => players.forEach((p) => { if (p !== keep) vid(p).pause(); });
+
+  async function play(p: HTMLElement, withSound: boolean) {
+    const v = vid(p);
+    pauseOthers(p);
+    if (withSound) v.muted = false;
+    try { await v.play(); }
+    catch { v.muted = true; try { await v.play(); } catch { /* browser refused; stays paused */ } }
+  }
+
+  function sync(p: HTMLElement) {
+    const v = vid(p);
+    const d = p.dataset;
+    d.state = v.paused ? 'paused' : 'playing';
+    d.muted = String(v.muted);
+    const label = v.paused ? d.lPlay! : d.lPause!;
+    p.querySelector('.p-toggle')!.setAttribute('aria-label', label);
+    p.querySelector('.p-big')!.setAttribute('aria-label', label);
+    p.querySelector('.p-mute')!.setAttribute('aria-label', v.muted ? d.lUnmute! : d.lMute!);
+  }
+
+  for (const p of players) {
+    const v = vid(p);
+    const bar = p.querySelector<HTMLElement>('.p-track span')!;
+    ['play', 'pause', 'volumechange'].forEach((e) => v.addEventListener(e, () => sync(p)));
+    v.addEventListener('timeupdate', () => { if (v.duration) bar.style.transform = `scaleX(${v.currentTime / v.duration})`; });
+
+    const toggle = () => {
+      if (v.paused) { delete p.dataset.userPaused; play(p, true); }
+      else { p.dataset.userPaused = '1'; v.pause(); }
+    };
+    p.querySelector('.p-big')!.addEventListener('click', toggle);
+    p.querySelector('.p-toggle')!.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    p.querySelector('.p-mute')!.addEventListener('click', () => {
+      v.muted = !v.muted;
+      if (v.paused) { delete p.dataset.userPaused; play(p, !v.muted); }
+    });
+    p.querySelector('.p-sound')!.addEventListener('click', () => {
+      delete p.dataset.userPaused;
+      v.currentTime = 0;
+      play(p, true);
+    });
+  }
+
+  // Autoplay muted while mostly on screen; pause when scrolled away.
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const p = e.target as HTMLElement;
+        const v = vid(p);
+        if (e.isIntersecting && e.intersectionRatio >= 0.6) {
+          if (autoOK() && !p.dataset.userPaused && v.paused && !players.some((o) => o !== p && !vid(o).paused)) play(p, false);
+        } else if (!v.paused) v.pause();
+      }
+    }, { threshold: [0, 0.6] });
+    players.forEach((p) => io.observe(p));
+  }
+  calm.addEventListener('change', () => { if (calm.matches) players.forEach((p) => { if (vid(p).muted) vid(p).pause(); }); });
+</script>
