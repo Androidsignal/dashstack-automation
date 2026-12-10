@@ -87,6 +87,17 @@ const en = {
   notFound: { title: 'Page not found', text: 'This page doesn’t exist. Let’s get you back.', home: 'Go home' },
   pause: 'Pause animation', play: 'Play animation',
   video: { play: 'Play video', pause: 'Pause video', mute: 'Mute', unmute: 'Turn sound on', tapSound: 'Tap for sound', insta: 'Open on Instagram' },
+  extra: {
+    label: 'Made for you',
+    title: 'More features, as you need them',
+    points: [
+      'Want an automation or action that isn’t listed above? We’ll add that too.',
+      'Message wording, follow-up days, price list or portfolio: everything can be customised your way.',
+    ],
+    examplesTitle: 'For example',
+    examples: ['Payment reminder', 'Project update while work is in progress', 'Festival greetings', 'Follow-up with old customers', 'Lead alert to your staff'],
+    note: 'Small changes are free during the 2-month maintenance. For a big new feature, we tell you the charge upfront, based on the work.',
+  },
 };
 
 type Dict = typeof en;
@@ -142,6 +153,17 @@ const hi: Dict = {
   notFound: { title: 'पेज नहीं मिला', text: 'यह पेज मौजूद नहीं है। चलिए वापस चलते हैं।', home: 'होम पर जाएँ' },
   pause: 'एनिमेशन रोकें', play: 'एनिमेशन चलाएँ',
   video: { play: 'वीडियो चलाएँ', pause: 'वीडियो रोकें', mute: 'आवाज़ बंद', unmute: 'आवाज़ चालू करें', tapSound: 'आवाज़ के लिए टैप करें', insta: 'Instagram पर खोलें' },
+  extra: {
+    label: 'आपके हिसाब से',
+    title: 'आपकी ज़रूरत के हिसाब से और फ़ीचर',
+    points: [
+      'ऊपर दिए फ़ीचर के अलावा आपको कोई और Automation या Action चाहिए, तो वो भी जोड़ देंगे।',
+      'मैसेज के शब्द, Follow-up के दिन, Price List या Portfolio, सब कुछ आपके हिसाब से Customize हो सकता है।',
+    ],
+    examplesTitle: 'उदाहरण',
+    examples: ['Payment Reminder', 'काम चालू हो तब Project Update', 'त्योहार की शुभकामनाएँ', 'पुराने कस्टमर को Follow-up', 'Staff को Lead का Alert'],
+    note: 'छोटे बदलाव 2 महीने के Maintenance में फ़्री। बड़े नए फ़ीचर का चार्ज काम के हिसाब से पहले ही बता देंगे।',
+  },
 };
 
 const gu: Dict = {
@@ -195,6 +217,17 @@ const gu: Dict = {
   notFound: { title: 'પેજ મળ્યું નથી', text: 'આ પેજ અસ્તિત્વમાં નથી. ચાલો પાછા જઈએ.', home: 'હોમ પર જાઓ' },
   pause: 'એનિમેશન રોકો', play: 'એનિમેશન ચલાવો',
   video: { play: 'વીડિયો ચલાવો', pause: 'વીડિયો રોકો', mute: 'અવાજ બંધ', unmute: 'અવાજ ચાલુ કરો', tapSound: 'અવાજ માટે ટેપ કરો', insta: 'Instagram પર ખોલો' },
+  extra: {
+    label: 'તમારી રીતે',
+    title: 'તમારી જરૂર પ્રમાણે વધારે ફીચર',
+    points: [
+      'ઉપરના ફીચર સિવાય તમને બીજું કોઈ Automation કે Action જોઈતું હોય તો એ પણ ઉમેરી આપીશું.',
+      'મેસેજના શબ્દો, Follow-up ના દિવસો, Price List કે Portfolio, બધું તમારી રીતે Customize થઈ શકશે.',
+    ],
+    examplesTitle: 'ઉદાહરણ',
+    examples: ['Payment Reminder', 'કામ ચાલુ હોય ત્યારે Project Update', 'Festival ની શુભેચ્છા', 'જૂના કસ્ટમરને Follow-up', 'Staff ને Lead ની Alert'],
+    note: 'નાના ફેરફાર 2 મહિનાના Maintenance માં ફ્રી. મોટા નવા ફીચરનો ચાર્જ કામ પ્રમાણે પહેલેથી કહી દઈશું.',
+  },
 };
 
 export const UI: Record<Lang, Dict> = { en, hi, gu };

@@ -371,3 +371,20 @@ h3 { font-size: var(--fs-h3); line-height: 1.25; font-weight: 700; }
   .js .steps-line { scale: 1 1; transition: none; }
   /* Tier 3 (colour, focus, opacity) is left untouched. */
 }
+
+/* "More features as you need" block on automation pages */
+.extra { background: var(--card); border: var(--border); border-radius: var(--r-lg, var(--r-md)); box-shadow: 6px 6px 0 var(--ink); padding: var(--s-6, 32px) var(--s-5); display: grid; gap: var(--s-4); }
+.extra-head { display: flex; gap: var(--s-4); align-items: center; }
+.extra-head .ico { flex: none; }
+.extra-head h2 { margin: 0; }
+.extra-head .label { margin: 0 0 4px; }
+.extra .ticks { font-size: 1.05rem; }
+.extra-ex { margin: 0; font: 700 15px/1.4 var(--font-display); }
+.extra .chips li { background: color-mix(in srgb, var(--sticker-mint) 35%, var(--card)); border-color: var(--ink); }
+.extra .callout { margin: 0; }
+.extra .btn { justify-self: start; }
+@media (max-width: 600px) {
+  .extra { padding: var(--s-5) var(--s-4); box-shadow: 4px 4px 0 var(--ink); }
+  .extra-head { align-items: flex-start; }
+  .extra .btn { justify-self: stretch; justify-content: center; }
+}

@@ -83,6 +83,23 @@ const nums = ['bg-yellow', 'bg-pink', 'bg-blue', 'bg-orange'];
   </section>
 
   <section class="wrap" style="padding-bottom:var(--section-y)">
+    <div class="extra" data-reveal>
+      <div class="extra-head">
+        <div class="ico bg-yellow" aria-hidden="true"><Icon name="plus" /></div>
+        <div>
+          <p class="label">{u.extra.label}</p>
+          <h2>{u.extra.title}</h2>
+        </div>
+      </div>
+      <ul class="ticks">{u.extra.points.map((s) => <li><Icon name="check" />{s}</li>)}</ul>
+      <p class="extra-ex">{u.extra.examplesTitle}</p>
+      <ul class="chips">{u.extra.examples.map((s) => <li>{s}</li>)}</ul>
+      <p class="callout"><b>Maintenance</b>{u.extra.note}</p>
+      <a class="btn wa" href={ask} target="_blank" rel="noopener"><Icon name="whatsapp" />{u.autos.customCta}</a>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:var(--section-y)">
     <div class="two">
       <div class="box" data-reveal>
         <h2>{u.detail.for}</h2>
