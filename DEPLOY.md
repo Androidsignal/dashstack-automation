@@ -71,7 +71,7 @@ Leave **Enforce HTTPS** unticked: HTTPS comes from Cloudflare (see below).
 
 ## 6. Check
 
-Open https://automation.dashstack.tech, then `/hi/` and `/gu/`.
+Open https://automation.dashstack.tech, (Gujarati), then `/hi/` and `/en/`.
 
 ## HTTPS (how it is set up now)
 

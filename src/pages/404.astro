@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { t } from '../i18n/ui';
-const u = t('en');
+import { DEFAULT_LANG, t } from '../i18n/ui';
+const u = t(DEFAULT_LANG);
 ---
-<Base lang="en" title={u.notFound.title}>
+<Base lang={DEFAULT_LANG} title={u.notFound.title}>
   <section class="wrap page-head" style="min-height:50vh">
     <p class="label rise">404</p>
     <h1 class="rise" style="--d:1">{u.notFound.title}</h1>

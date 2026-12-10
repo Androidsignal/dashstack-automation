@@ -1,5 +1,8 @@
-export const LANGS = ['en', 'hi', 'gu'] as const;
+export const LANGS = ['gu', 'hi', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
+
+/** The language served at the site root (/). Others live under /<lang>/. */
+export const DEFAULT_LANG: Lang = 'gu';
 
 export const LANG_LABEL: Record<Lang, string> = { en: 'EN', hi: 'हिं', gu: 'ગુ' };
 export const LANG_NAME: Record<Lang, string> = { en: 'English', hi: 'हिंदी', gu: 'ગુજરાતી' };
@@ -18,17 +21,18 @@ export function waLink(text: string) {
 
 /** Path for a page in a language. `p` starts with "/". */
 export function localPath(lang: Lang, p = '/') {
-  return lang === 'en' ? p : `/${lang}${p === '/' ? '/' : p}`;
+  return lang === DEFAULT_LANG ? p : `/${lang}${p === '/' ? '/' : p}`;
 }
 
 /** Getstaticpaths helper for [...lang] routes. */
 export function langPaths() {
-  return LANGS.map((lang) => ({ params: { lang: lang === 'en' ? undefined : lang }, props: { lang } }));
+  return LANGS.map((lang) => ({ params: { lang: lang === DEFAULT_LANG ? undefined : lang }, props: { lang } }));
 }
 
 /** Strip the language prefix from a pathname. */
 export function stripLang(pathname: string) {
-  const m = pathname.match(/^\/(hi|gu)(\/.*)?$/);
+  const others = LANGS.filter((l) => l !== DEFAULT_LANG).join('|');
+  const m = pathname.match(new RegExp(`^/(${others})(/.*)?$`));
   return m ? m[2] || '/' : pathname;
 }
 

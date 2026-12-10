@@ -3,11 +3,11 @@ import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import AutomationCard from '../../../components/AutomationCard.astro';
 import ReelPlayer from '../../../components/ReelPlayer.astro';
-import { CONTACT, LANGS, localPath, t, waLink, type Lang } from '../../../i18n/ui';
+import { CONTACT, DEFAULT_LANG, LANGS, localPath, t, waLink, type Lang } from '../../../i18n/ui';
 import { AUTOMATIONS, CATEGORY, sortedAutomations, type Automation } from '../../../data/automations';
 export function getStaticPaths() {
   return LANGS.flatMap((lang) => AUTOMATIONS.map((a) => ({
-    params: { lang: lang === 'en' ? undefined : lang, slug: a.slug },
+    params: { lang: lang === DEFAULT_LANG ? undefined : lang, slug: a.slug },
     props: { lang, a },
   })));
 }
