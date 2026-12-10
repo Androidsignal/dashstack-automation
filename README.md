@@ -1,6 +1,6 @@
 # DashStack Infotech website
 
-Astro static site in English (`/`), Hindi (`/hi/`) and Gujarati (`/gu/`). Design: [DESIGN.md](DESIGN.md). Plan: [PLAN.md](PLAN.md).
+Astro static site in Gujarati (`/`, the default), Hindi (`/hi/`) and English (`/en/`). Design: [DESIGN.md](DESIGN.md). Plan: [PLAN.md](PLAN.md).
 
 ```bash
 nvm use            # Node 22

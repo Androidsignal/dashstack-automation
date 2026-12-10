@@ -10,7 +10,7 @@ A fast, phone-first site where people who see a DashStack reel on Instagram can 
 
 English, Hindi, Gujarati. Every page exists in all three.
 
-- URLs: `/` (English), `/hi/`, `/gu/`. For example `/gu/automations/gym-automation/`.
+- URLs: `/` (Gujarati, default), `/hi/`, `/en/`. For example `/en/automations/gym-automation/`.
 - Language switch in the header keeps you on the same page in the other language.
 - First visit: English by default; a small one-time banner offers Hindi or Gujarati if the browser language is `hi` or `gu`. The choice is remembered.
 - `hreflang` tags on every page so Google shows the right language.
