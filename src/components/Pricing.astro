@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { waLink, type Lang } from '../i18n/ui';
+import { PLANS, PRICING } from '../data/pricing';
+interface Props { lang: Lang; about?: string }
+const { lang, about } = Astro.props;
+const p = PRICING[lang];
+const planWa = (name: string) => waLink(p.wa(about ? `${name} (${about})` : name));
+---
+<section class="wrap pricing" id="pricing" style="padding-bottom:var(--section-y)">
+  <p class="label" data-reveal>{p.label}</p>
+  <h2 data-reveal>{p.title}</h2>
+  <p class="lead" data-reveal>{p.lead}</p>
+
+  <div class="plans">
+    {PLANS.map((pl, i) => {
+      const x = p.plans[pl.id];
+      return (
+        <article class={`plan${pl.popular ? ' hot' : ''}`} data-reveal style={`--i:${i}`}>
+          {pl.popular && <span class="plan-flag">⭐ {p.popular}</span>}
+          <h3>{x.name}</h3>
+          <p class="plan-for">{x.for}</p>
+          <p class="plan-price"><b>{pl.setup}</b><span>{p.setup}</span></p>
+          <p class="plan-free">🛠️ {p.free[pl.free]}</p>
+          <p class="plan-run">{p.running} <b>{pl.running}</b>{p.perMonth}</p>
+          <ul class="ticks">{x.points.map((s) => <li><Icon name="check" />{s}</li>)}</ul>
+          <a class={`btn${pl.popular ? ' wa' : ''}`} href={planWa(x.name)} target="_blank" rel="noopener"><Icon name="whatsapp" />{x.name}</a>
+        </article>
+      );
+    })}
+  </div>
+  <ul class="chips plan-terms" data-reveal>{p.terms.map((s) => <li>{s}</li>)}</ul>
+
+  <div class="two costs-wrap">
+    <div class="box" data-reveal>
+      <h2>{p.costsTitle}</h2>
+      <p class="costs-lead">{p.costsLead}</p>
+      <dl class="costs">
+        {p.costs.map((c) => <div><dt>{c.t}<small>{c.d}</small></dt><dd>{c.v}</dd></div>)}
+      </dl>
+    </div>
+    <div class="box" data-reveal style="--i:1">
+      <h2>{p.examplesTitle}</h2>
+      {p.examples.map((ex) => (
+        <div class="bill">
+          <p class="bill-t">{ex.t}</p>
+          <dl>
+            {ex.lines.map((l) => <div><dt>{l.k}</dt><dd>{l.v}</dd></div>)}
+            <div class="bill-total"><dt>{ex.total.k}</dt><dd>{ex.total.v}</dd></div>
+          </dl>
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="fine" data-reveal>{p.fine}</p>
+</section>

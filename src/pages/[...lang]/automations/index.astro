@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import AutomationCard from '../../../components/AutomationCard.astro';
 import CustomCard from '../../../components/CustomCard.astro';
+import Pricing from '../../../components/Pricing.astro';
 import { langPaths, t, type Lang } from '../../../i18n/ui';
 import { CATEGORY, sortedAutomations, type Category } from '../../../data/automations';
 export const getStaticPaths = langPaths;
@@ -28,6 +29,7 @@ const cats = [...new Set(autos.map((a) => a.category))] as Category[];
       <CustomCard lang={lang} i={autos.length} />
     </div>
   </section>
+  <Pricing lang={lang} />
   <script is:inline>
   {
     const btns = document.querySelectorAll('[data-filter]');

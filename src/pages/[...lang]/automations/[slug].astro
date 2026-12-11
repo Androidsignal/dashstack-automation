@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import AutomationCard from '../../../components/AutomationCard.astro';
 import ReelPlayer from '../../../components/ReelPlayer.astro';
+import Pricing from '../../../components/Pricing.astro';
 import { CONTACT, DEFAULT_LANG, LANGS, localPath, t, waLink, type Lang } from '../../../i18n/ui';
 import { AUTOMATIONS, CATEGORY, sortedAutomations, type Automation } from '../../../data/automations';
 export function getStaticPaths() {
@@ -94,10 +95,12 @@ const nums = ['bg-yellow', 'bg-pink', 'bg-blue', 'bg-orange'];
       <ul class="ticks">{u.extra.points.map((s) => <li><Icon name="check" />{s}</li>)}</ul>
       <p class="extra-ex">{u.extra.examplesTitle}</p>
       <ul class="chips">{u.extra.examples.map((s) => <li>{s}</li>)}</ul>
-      <p class="callout"><b>Maintenance</b>{u.extra.note}</p>
+      <p class="callout"><b>{u.extra.noteLabel}</b>{u.extra.note}</p>
       <a class="btn wa" href={ask} target="_blank" rel="noopener"><Icon name="whatsapp" />{u.autos.customCta}</a>
     </div>
   </section>
+
+  <Pricing lang={lang} about={x.title} />
 
   <section class="wrap" style="padding-bottom:var(--section-y)">
     <div class="two">

@@ -96,7 +96,8 @@ const en = {
     ],
     examplesTitle: 'For example',
     examples: ['Payment reminder', 'Project update while work is in progress', 'Festival greetings', 'Follow-up with old customers', 'Lead alert to your staff'],
-    note: 'Small changes are free during the 2-month maintenance. For a big new feature, we tell you the charge upfront, based on the work.',
+    noteLabel: 'Maintenance',
+    note: 'Fixes and small changes are free during your plan’s free maintenance (Starter 15 days, Business 2 months, Pro 4 months). After that, ₹300–500 per change. For a big new feature, we tell you the charge upfront, based on the work.',
   },
 };
 
@@ -162,7 +163,8 @@ const hi: Dict = {
     ],
     examplesTitle: 'उदाहरण',
     examples: ['Payment Reminder', 'काम चालू हो तब Project Update', 'त्योहार की शुभकामनाएँ', 'पुराने कस्टमर को Follow-up', 'Staff को Lead का Alert'],
-    note: 'छोटे बदलाव 2 महीने के Maintenance में फ़्री। बड़े नए फ़ीचर का चार्ज काम के हिसाब से पहले ही बता देंगे।',
+    noteLabel: 'Maintenance',
+    note: 'प्लान के फ़्री Maintenance में सुधार और छोटे बदलाव फ़्री (Starter 15 दिन, Business 2 महीने, Pro 4 महीने)। उसके बाद ₹300–500 प्रति बदलाव। बड़े नए फ़ीचर का चार्ज काम के हिसाब से पहले ही बता देंगे।',
   },
 };
 
@@ -226,7 +228,8 @@ const gu: Dict = {
     ],
     examplesTitle: 'ઉદાહરણ',
     examples: ['Payment Reminder', 'કામ ચાલુ હોય ત્યારે Project Update', 'Festival ની શુભેચ્છા', 'જૂના કસ્ટમરને Follow-up', 'Staff ને Lead ની Alert'],
-    note: 'નાના ફેરફાર 2 મહિનાના Maintenance માં ફ્રી. મોટા નવા ફીચરનો ચાર્જ કામ પ્રમાણે પહેલેથી કહી દઈશું.',
+    noteLabel: 'Maintenance',
+    note: 'પ્લાનના ફ્રી Maintenance માં સુધારા અને નાના ફેરફાર ફ્રી (Starter 15 દિવસ, Business 2 મહિના, Pro 4 મહિના). પછી ₹300–500 દીઠ ફેરફાર. મોટા નવા ફીચરનો ચાર્જ કામ પ્રમાણે પહેલેથી કહી દઈશું.',
   },
 };
 
